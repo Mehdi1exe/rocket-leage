@@ -26,4 +26,4 @@ Run `npm test` in the source project. Tests cover engine helpers and open-room f
 
 ## Arena update v1.2
 
-The expanded 59 × 108 pitch (+26% width, +32% length), matching stadium layout, gameplay bounds, bot navigation, goal detection and camera framing are documented in [ARENA_V1.2.md](./ARENA_V1.2.md). The source patch is included with the downloadable v1.2 project archive.
+The expanded 59 × 108 pitch (+26% width, +32% length), matching stadium layout, gameplay bounds, bot navigation, goal detection and camera framing are documented in [ARENA_V1.2.md](./ARENA_V1.2.md). The source patch is stored in this repository as `ARENA_V1.2.patch.gz.b64`; decode it with the commands in that file.
