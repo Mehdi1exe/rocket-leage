@@ -22,3 +22,8 @@ The workflow in `.github/workflows/pages.yml` deploys the root loader to Pages a
 
 ## Tests
 Run `npm test` in the source project. Tests cover engine helpers and open-room filtering/deduplication.
+
+
+## Arena update v1.2
+
+The expanded 59 × 108 pitch (+26% width, +32% length), matching stadium layout, gameplay bounds, bot navigation, goal detection and camera framing are documented in [ARENA_V1.2.md](./ARENA_V1.2.md). The source patch is included with the downloadable v1.2 project archive.
