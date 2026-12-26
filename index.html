@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101d">
+  <title>TURBO ARENA · Online Car Soccer</title>
+  <style>
+    *{box-sizing:border-box}html,body{height:100%;margin:0;background:#07101d;color:#eafaff;font:700 15px system-ui,Segoe UI,sans-serif}
+    body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#11304a,#07101d 70%)}
+    #loader{width:min(92vw,460px);padding:28px;border:1px solid #65dfff44;border-radius:14px;background:#071522eF;text-align:center;box-shadow:0 20px 70px #0009}
+    h1{margin:0 0 8px;font-size:clamp(25px,7vw,42px);letter-spacing:3px;color:#75eaff}
+    p{margin:8px 0;color:#9eb8c9;font-size:12px;line-height:1.55}
+    #bar{height:7px;margin:18px 0 10px;border-radius:8px;background:#193347;overflow:hidden}
+    #fill{height:100%;width:0;background:linear-gradient(90deg,#35bbff,#85ffe0);transition:width .2s}
+    #error{display:none;margin-top:12px;color:#ffadad;font-size:12px;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <main id="loader">
+    <h1>TURBO ARENA</h1>
+    <p id="status">Lade die 3D-Arena und Online-Lobby …</p>
+    <div id="bar"><div id="fill"></div></div>
+    <p>WebGL · Bots · Online 1 gegen 1</p>
+    <div id="error" role="alert"></div>
+  </main>
+  <script>
+    (async()=>{
+      const status=document.getElementById('status');
+      const fill=document.getElementById('fill');
+      const error=document.getElementById('error');
+      try{
+        const names=['part0.txt','part1.txt','part3.txt','part4.txt','part5.txt','part6.txt','part7.txt'];
+        const pieces=[];
+        for(let i=0;i<names.length;i++){
+          status.textContent='Lade Spielpaket '+(i+1)+'/'+names.length+' …';
+          const response=await fetch('./.deploy/'+names[i],{cache:'no-store'});
+          if(!response.ok)throw new Error('Spielpaket '+names[i]+' konnte nicht geladen werden (HTTP '+response.status+').');
+          pieces.push((await response.text()).trim());
+          fill.style.width=Math.round((i+1)/names.length*70)+'%';
+        }
+        const encoded=pieces.join('');
+        if(encoded.length!==29156)throw new Error('Paket-Prüfung fehlgeschlagen: '+encoded.length+' statt 29156 Zeichen.');
+        status.textContent='Entpacke Spiel und starte die Engine …';
+        const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+        const gameHtml=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+        if(!gameHtml.startsWith('<!doctype html>')||!gameHtml.includes('Turbo Arena'))throw new Error('Das Spielpaket ist beschädigt.');
+        fill.style.width='100%';
+        document.open();document.write(gameHtml);document.close();
+      }catch(err){
+        status.textContent='Das Spiel konnte nicht gestartet werden.';
+        error.style.display='block';
+        error.textContent=err&&err.message?err.message:String(err);
+      }
+    })();
+  </script>
+</body>
+</html>
